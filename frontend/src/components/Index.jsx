@@ -26,15 +26,15 @@ export default function Index() {
                 </div>
             </SectionHeader>
 
-            <SectionImg>
+            {/* <SectionImg> */}
                 <ImgFondo>
                     <img src={imagen} alt={"Imagen de fondo"} className="w-full h-full object-cover " />
-                    <div className="absolute text-center text-white">
+                    <div className="absolute text-center text-white flex flex-col mt-60">
                         <h1 className="text-3xl font-bold">¡Bienvenido a AdminPG!</h1>
                         <p className="text-xl font-semibold">Tu plataforma de administración</p>
                     </div>
                 </ImgFondo>
-            </SectionImg>
+            {/* </SectionImg> */}
 
             <SetionFooter/>
         </>
