@@ -55,7 +55,7 @@ exports.getAllUsers = async (req, res) => {
     try {
         // aca obtenemos todos los usuarios con su residente asociado
         const users = await Usuario.findAll({
-            include: Residente
+            include: {model: Residente}
         })
         res.status(200).json({ success: true, data: users });
     } catch (error) {
