@@ -1,10 +1,9 @@
 import BotonSecundary from './BotonSecundary'
 import SectionHeader from './SectionHeader'
-import SectionImg from './SectionImg'
 import Logo from './Logo'
 import ImgFondo from './ImgFondo'
 import imagen from '../../public/img/imagen.png'
-import SectionFooter from './SectionFooter'
+import Footer from './SectionFooter'
 import React, { useState } from 'react';
 import axios from 'axios';
 import Swal from 'sweetalert2';

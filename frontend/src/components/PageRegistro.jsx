@@ -5,10 +5,11 @@ import SectionHeader from "./SectionHeader";
 import Logo from "./Logo";
 import BotonSecundary from "./BotonSecundary";
 import imagen from "../../public/img/imagen.png";
-import SectionFooter from "./SectionFooter";
-import SectionImg from "./SectionImg";
+import Footer from "./SectionFooter";
+import { Navigate, useNavigate } from "react-router-dom";
 
 function PageRegistro() {
+    const navigate = useNavigate();
     return (
         <>
             <SectionHeader>
@@ -16,8 +17,8 @@ function PageRegistro() {
                     <Logo />
                 </div>
                 <div className="flex space-x-2">
-                    <BotonSecundary textoBtn="Inicio" onClick={() => window.location.href = "/"} />
-                    <BotonSecundary textoBtn="Iniciar sesión" onClick={() => window.location.href = "/login"} />
+                    <BotonSecundary textoBtn="Inicio" onClick={() => navigate("/")} />
+                    <BotonSecundary textoBtn="Iniciar sesión" onClick={() => navigate("/login")} />
                 </div>
             </SectionHeader>
 
@@ -28,7 +29,8 @@ function PageRegistro() {
                 </div>
             </ImgFondo>
 
-            {/* <SectionFooter /> */}
+            <Footer/>
+
         </>
     );
 }

@@ -3,9 +3,8 @@ import { Link } from "react-router-dom";
 import Logo from "./Logo";
 import ImgFondo from "./ImgFondo";
 import SectionHeader from "./SectionHeader";
-import SectionImg from "./SectionImg";
 import imagen from '../../public/img/imagen.png'
-import SetionFooter from './SectionFooter'
+import Footer from "./SectionFooter";
 
 
 export default function Index() {
@@ -26,17 +25,15 @@ export default function Index() {
                 </div>
             </SectionHeader>
 
-            <SectionImg>
-                <ImgFondo>
-                    <img src={imagen} alt={"Imagen de fondo"} className="w-full h-full object-cover " />
-                    <div className="absolute text-center text-white">
-                        <h1 className="text-3xl font-bold">¡Bienvenido a AdminPG!</h1>
-                        <p className="text-xl font-semibold">Tu plataforma de administración</p>
-                    </div>
-                </ImgFondo>
-            </SectionImg>
+            <ImgFondo >
+                <img src={imagen} alt={"Imagen de fondo"} className="h-auto"/>
+                <div className="absolute text-center text-white">
+                    <h1 className="text-3xl font-bold">¡Bienvenido a AdminPG!</h1>
+                    <p className="text-xl font-semibold">Tu plataforma de administración</p>
+                </div>
+            </ImgFondo>
 
-            <SetionFooter/>
+            <Footer />
         </>
     )
 }
