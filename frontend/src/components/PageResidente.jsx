@@ -4,7 +4,7 @@ import Logo from "./Logo";
 import BotonSecundary from "./BotonSecundary";
 import ImgFondo from "./ImgFondo";
 import imagen from "../../public/img/imagen.png";
-import SectionFooter from "./SectionFooter";
+import Footer from "./SectionFooter";
 
 export default function PageResidente({ children }) {
     return (
@@ -20,10 +20,10 @@ export default function PageResidente({ children }) {
                 <img
                     src={imagen}
                     alt="Imagen de fondo"
-                    className="w-full h-screen object-cover brightness-75"
+                    className="w-full h-auto object-cover brightness-75"
                 />
 
-                <div className="absolute mt-5">
+                <div className="absolute mt-2">
                     <div className="justify-between bg-white p-3 rounded-lg shadow-lg w-350 flex flex-row items-center">
                         <p>BIENVENID@S NOMBRE!</p>
                         <div className="flex gap-2 justify-between">
@@ -96,7 +96,7 @@ export default function PageResidente({ children }) {
             </ImgFondo>
 
             {/* FOOTER FUERA DEL IMG */}
-            <SectionFooter />
+            <Footer />
         </>
     );
 }

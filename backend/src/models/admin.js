@@ -45,7 +45,7 @@ const Administrador = sequelize.define(
     },
     {
         tableName: "Administradores",
-        timestamps: false, // Cambia a true si quieres createdAt/updatedAt
+        timestamps: true, // Cambia a true si quieres createdAt/updatedAt
     }
 );
 
