@@ -5,7 +5,7 @@ import Logo from './Logo'
 import ImgFondo from './ImgFondo'
 import imagen from '../../public/img/imagen.png'
 import SectionFooter from './SectionFooter'
-import React, { useState } from 'react';
+import React from 'react';
 import axios from 'axios';
 import Swal from 'sweetalert2';
 import Form from './Form';
@@ -17,14 +17,12 @@ export default function PageLogin({ onLogin }) {
         { nombre: "password", label: "Contraseña", tipo: "password", placeholder: "Tu contraseña", requerido: true }
     ];
 
-    const { email, setEmail } = useState('');
-    const [contraseña, setContraseña] = useState('');
-
-    const handleSubmit = async (e) => {
-        e.preventDefault();
-
+    const handleSubmit = async (formData) => {
         try {
-            const res = await axios.post('http://localhost:3000/api/login', { email, contraseña });
+            const res = await axios.post('http://localhost:3000/api/login', { 
+                email: formData.correo, 
+                contraseña: formData.password 
+            });
             localStorage.setItem('token', res.data.token);
             localStorage.setItem('Usuario', JSON.stringify(res.data.usuario));
 
@@ -51,7 +49,7 @@ export default function PageLogin({ onLogin }) {
                 });
             }
 
-            console.error(err.response?.data?.msg || "Error en login");
+            console.error(error.response?.data?.msg || "Error en login");
         }
 
     }
@@ -69,7 +67,12 @@ export default function PageLogin({ onLogin }) {
             <ImgFondo>
                 <img src={imagen} alt="Imagen de fondo" className="w-full h-screen object-cover brightness-75" />
                 <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-
+                    <Form
+                        titulo="Iniciar Sesión"
+                        campos={campos}
+                        textoBoton="Iniciar Sesión"
+                        onSubmit={handleSubmit}
+                    />
                 </div>
             </ImgFondo>
 

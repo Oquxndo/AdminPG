@@ -5,7 +5,7 @@ import ImgFondo from "./ImgFondo";
 import SectionHeader from "./SectionHeader";
 import SectionImg from "./SectionImg";
 import imagen from '../../public/img/imagen.png'
-import SetionFooter from './SectionFooter'
+import SectionFooter from './SectionFooter'
 
 
 export default function Index() {
@@ -36,7 +36,7 @@ export default function Index() {
                 </ImgFondo>
             </SectionImg>
 
-            <SetionFooter/>
+            <SectionFooter/>
         </>
     )
 }
