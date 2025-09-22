@@ -187,7 +187,7 @@ export default function PageAdmin() {
                     />
 
                     <div className="relative z-10 px-5 pt-0 pb-5 -mt-30">
-                        <div className="justify-between bg-transparent p-3 rounded-lg w-350 flex flex-row items-center">
+                        <div className="justify-between bg-transparent p-3 rounded-lg w-350 flex flex-row items-center mt-8">
                             <p className="text-white font-bold text-xl">¡BIENVENIDO ADMIN!</p>
                             <div className="flex gap-2 justify-between">
                                 <BotonSecundary textoBtn="Editar perfil" onClick={() => window.location.href = "/actualizar"} />

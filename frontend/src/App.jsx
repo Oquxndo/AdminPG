@@ -6,6 +6,8 @@ import  Index  from './components/Index';
 import  PageLogin  from './components/PageLogin';
 import PageAdmin from './components/PageAdmin';
 import PageActualizarInfo from './components/PageActualizarInfo';
+import PageMora from './components/PageMora';
+import PageResidente from './components/PageResidente';
 
 
 function App() {
@@ -50,6 +52,18 @@ function App() {
           <Route path='/actualizar' element={
             <>
               <PageActualizarInfo/>
+            </>
+          }/>
+
+          <Route path='/mora' element={
+            <>
+              <PageMora/>
+            </>
+          }/>
+
+          <Route path='/residente' element={
+            <>
+              <PageResidente/>
             </>
           }/>
 
