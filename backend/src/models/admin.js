@@ -1,6 +1,6 @@
 const { DataTypes } = require("sequelize");
 const { sequelize } = require("../config/db");
-const Usuario = require("./Usuario"); // Importamos para definir la relación
+const Usuario = require("./user"); // Importamos para definir la relación
 
 const Administrador = sequelize.define(
     "Administrador",

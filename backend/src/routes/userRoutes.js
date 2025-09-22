@@ -1,15 +1,19 @@
 const express = require('express');
 const user = require('../controllers/user');
 const router = express.Router();
-const auth = require('../middlewares/auth');
+const authToken = require('../middlewares/auth');
+const roleMiddleware = require('../middlewares/rolMiddleware');
 
+
+// rutas que no requiren token
+router.post('/login', user.login);
 router.post('/registro', user.createUser);
-router.get('/usuarios', user.getAllUsers);
-router.get('/usuarios/:id', user.getUserById);
-router.put('/usuarios/:id', user.updateUser);
-router.delete('/usuarios/:id', user.deleteUser);
-router.post('/login', user.Login);
-router.get('/me', user.me); // ruta para hacer las peticiones de la informacion del usuario 👌
 
+// rutas protegidas que si requiren token
+router.get('/me', authToken, user.me); // ruta para hacer las peticiones de la informacion del usuario 👌
+router.get('/usuarios', authToken, roleMiddleware(['admin']), user.getAllUsers); // solo los administradores pueden ver todos los usuarios
+router.get('/usuarios/:id', authToken, user.getUserById);
+router.put('/usuario/:id', authToken, user.updateUser);
+router.delete('/usuario/:id', authToken, user.deleteUser);
 
 module.exports = router;

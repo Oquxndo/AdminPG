@@ -4,7 +4,7 @@ import PageRegistro from './components/PageRegistro';
 import { Routes, Route } from 'react-router-dom';
 import  Index  from './components/Index';
 import  PageLogin  from './components/PageLogin';
-import PageResidente from './components/pageresidente';
+import PageResidente from './components/PageResidente';
 
 function App() {
   // const manejarClick = () => {

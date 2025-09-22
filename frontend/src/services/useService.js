@@ -10,6 +10,14 @@ const apiClient = axios.create({
     timeout: 5000,
 })
 
+// 🔑 Interceptor para incluir el token en todas las peticiones protegidas
+apiClient.interceptors.request.use((config) => {
+    const token = localStorage.getItem("token"); // Guarda tu JWT en localStorage tras login
+    if (token) {
+        config.headers.Authorization = `Bearer ${token}`;
+    }
+    return config;
+});
 
 const useService = {
     getUsers: async () => {
@@ -24,7 +32,7 @@ const useService = {
 
     getUserById: async (id) => {
         try {
-            const response = await apiClient.get(`/${id}`);
+            const response = await apiClient.get(`/usuarios/${id}`);
             return response.data;
         } catch (error) {
             console.error(`Error fetching user with ID ${id}:`, error);
@@ -46,7 +54,7 @@ const useService = {
     updateUser: async (id, userData) => {
         try {
 
-            const response = await apiClient.put(`/${id}`, userData);
+            const response = await apiClient.put(`/usuario/${id}`, userData);
             return response.data; // Backend devuelve un mensaje
         } catch (error) {
             console.error(`Error updating user with ID ${id}:`, error);
@@ -56,12 +64,26 @@ const useService = {
     // Delete a user
     deleteUser: async (id) => {
         try {
-            const response = await apiClient.delete(`/${id}`);
+            const response = await apiClient.delete(`/usuario/${id}`);
             return response.data; // Backend devuelve un mensaje
         } catch (error) {
             console.error(`Error deleting user with ID ${id}:`, error);
             throw error.response?.data?.message || error.message || `Error desconocido al eliminar usuario con ID ${id}`;
         }
+    },
+
+    // 🔑 Login (no necesita token)
+    login: async (email, password) => {
+        const response = await apiClient.post("/login", { email, password });
+        // Guarda el token en localStorage para usarlo en futuras peticiones
+        localStorage.setItem("token", response.data.token);
+        return response.data;
+    },
+
+    // 👤 Obtener información del usuario logueado (usa el token)
+    getMe: async () => {
+        const response = await apiClient.get("/me");
+        return response.data;
     },
 }
 export default useService;

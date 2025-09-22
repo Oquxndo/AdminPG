@@ -33,16 +33,16 @@ exports.deleteUser = async (req, res) => {
     }
 };
 
-exports.updateAdmin = async (req, res) => {
-    try {
-        const {id} = req.params;
-        const {nombre,email,contraseña,rol,cargo,telefono,direccion_oficina} = req.body;
-        const admin = await Administrador.findByPk(id);
-        if(!admin){
-            res.status(404).json({success: false, message: 'Administrador no encontrado', error})
-            return;
-        } 
-        // actualizar campos del usuario
+// exports.updateAdmin = async (req, res) => {
+//     try {
+//         const {id} = req.params;
+//         const {nombre,email,contraseña,rol,cargo,telefono,direccion_oficina} = req.body;
+//         const admin = await Administrador.findByPk(id);
+//         if(!admin){
+//             res.status(404).json({success: false, message: 'Administrador no encontrado', error})
+//             return;
+//         } 
+//         actualizar campos del usuario
         
-    }
-}
+//     }
+// }

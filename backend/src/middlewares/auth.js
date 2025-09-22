@@ -1,16 +1,16 @@
 const jwt = require('jsonwebtoken');
 require('dotenv').config();
 
-exports.authToken = (req, res, next) => {
+module.exports = (req, res, next) => {
     const authHeader = req.headers.authorization;
-    if (!authHeader) return res.status(401).json({ message: "Token requerido", error });
+    if (!authHeader) return res.status(401).json({ message: "Token requerido" });
 
-    const token = authHeader.split('')[1];
-    if(!token) return res.status(401).json({message: 'Token dañado', error})
+    const token = authHeader.split(' ')[1]; // ← CORREGIDO: usar espacio
+    if (!token) return res.status(401).json({ message: 'Token dañado' });
 
     try {
         const payload = jwt.verify(token, process.env.JWT_SECRET);
-        req.user = payload; // ahora puedes usar req.user en tus rutas
+        req.user = payload;
         next();
     } catch (err) {
         return res.status(401).json({ msg: "Token inválido o expirado" });

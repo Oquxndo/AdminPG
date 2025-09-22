@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from "react";
 
-export default function Formulario({ titulo, campos, textoBoton, onSubmit, onVolver, valoresIniciales = {} }) {
+export default function Formulario({ titulo, campos, onClick, textoBoton, onSubmit, onVolver, valoresIniciales = {} }) {
     const [valores, setValores] = useState({});
 
     useEffect(()=>{
@@ -59,8 +59,8 @@ export default function Formulario({ titulo, campos, textoBoton, onSubmit, onVol
 
 
                 <button
-                    type="button"
-                    onClick={() => onClick(valores)}
+                    type="submit"
+                    // onClick={() => onSubmit(valores)}
                     className="px-4 bg-blue-600 shadow-lg shadow-blue-600/50 text-white font-semibold py-2.5 cursor-pointer rounded-lg hover:bg-blue-800 transition-all duration-300">
                     {textoBoton}
                 </button>

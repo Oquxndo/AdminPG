@@ -2,6 +2,7 @@ const bcrypt = require('bcrypt');
 const Usuario = require('../models/user');
 const Residente = require('../models/resident');
 const jwt = require('jsonwebtoken');
+const { sequelize } = require('../config/db');
 
 // aca creamos un nuevo usuario y residente
 exports.createUser = async (req, res) => {
@@ -11,7 +12,7 @@ exports.createUser = async (req, res) => {
 
         // Validar que todos los campos requeridos estén presentes
         if (!nombre || !email || !contraseña || !telefono || !propiedad_id) {
-            res.status(400).json({ success: false, message: "Faltan campos requeridos", error });
+            res.status(400).json({ success: false, message: "Faltan campos requeridos"});
             return;
         }
 
@@ -19,10 +20,9 @@ exports.createUser = async (req, res) => {
         const existingUser = await Usuario.findOne({ where: { email } })
 
         if (existingUser) {
-            res.status(400).json({ success: false, message: "Email ya registrado", error });
+            res.status(400).json({ success: false, message: "Email ya registrado"});
             return;
         }
-
 
         // encriptar la contraseña
         const hashedPassword = await bcrypt.hash(contraseña, 10);
@@ -32,26 +32,25 @@ exports.createUser = async (req, res) => {
             nombre,
             email,
             contraseña: hashedPassword,
-            }, {transaction: t}); // ponemos a espera el registro hasta que se confirme => t.commit();
+        }, { transaction: t }); // ponemos a espera el registro hasta que se confirme => t.commit();
 
         // crear el residente asociado al usuario
         const residente = await Residente.create({
             telefono,
             propiedad_id,
             usuario_id: usuario.id
-        }, {transaction: t}); // ponemos a espera el registro hasta que se confirme => t.commit();
+        }, { transaction: t }); // ponemos a espera el registro hasta que se confirme => t.commit();
 
         // con esto confirmamos que salio bien y que se hagan los registros en ambas bases de datos 
         await t.commit(); // todo esta bien y confirma los registros
 
         res.status(201).json({ success: true, message: "Residente registrado exitosamente", data: { usuario, residente } });
 
-
     } catch (error) {
         // Si hay error en uno de los registros revierte ambos registro
         await t.rollback(); // si ocurre un error en una de las 2 operaciones revierte la otra que estaba bien
         console.error("Error al registrar residente:", error);
-        res.status(500).json({ success: false, message: "Error al registrar residente", error });
+        res.status(500).json({ success: false, message: "Error al registrar residente", error});
 
     }
 };
@@ -140,19 +139,22 @@ exports.deleteUser = async (req, res) => {
     }
 };
 
-exports.Login = async (req, res) => {
+exports.login = async (req, res) => {
     const { email, contraseña } = req.body;
     try {
         const user = await Usuario.findOne({ where: { email } });
         if (!user) {
-            return res.status(401).json({ message: 'Credenciales inválidas', error });
+            return res.status(401).json({ message: 'Credenciales inválidas'});
         }
         const match = await bcrypt.compare(contraseña, user.contraseña);
         if (!match) {
-            return res.status(401).json({ message: 'Credenciales inválidas', error });
+            return res.status(401).json({ message: 'Credenciales inválidas'});
         }
 
-        const token = jwt.sign({ id: user.id, rol: user.rol }, process.env.JWT_SECRET, { expiresIn: process.env.JWT_EXPIRE || '2h' });
+        const token = jwt.sign({ id: user.id, nombre:user.nombre, rol: user.rol },
+            process.env.JWT_SECRET,
+            { expiresIn: process.env.JWT_EXPIRE || '2h' }
+        );
 
         res.json({
             token,
@@ -167,11 +169,10 @@ exports.Login = async (req, res) => {
 
 exports.me = async (req, res) => {
     // req.user viene del middleware JWT
-    const Usuario = require('../models/Usuario');
     try {
         const user = await Usuario.findByPk(req.user.id, { attributes: ['id', 'nombre', 'email', 'rol'] });
         res.json(user);
-    } catch (err) {
+    } catch (error) {
         res.status(500).json({ message: 'Error del servidor' });
     }
 };
