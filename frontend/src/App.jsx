@@ -1,54 +1,42 @@
 import './App.css';
-import Swal from 'sweetalert2';
 import PageRegistro from './components/PageRegistro';
 import { Routes, Route } from 'react-router-dom';
-import  Index  from './components/Index';
-import  PageLogin  from './components/PageLogin';
+import Index from './components/Index';
 import PageResidente from './components/PageResidente';
+import PageLogin from './components/PageLogin';
 
 function App() {
-  // const manejarClick = () => {
-  //   Swal.fire({
-  //     title: 'Buen traabjo',
-  //     text: 'Has hecho clic en el botón',
-  //     icon: 'success',
-  //     confirmButtonText: 'Aceptar',
-  //     confirmButtonColor: '#3085d6',
-  //   });
-  // }
 
   return (
     <>
-      <div>
-        <Routes>
-          <Route path='/' element={
-            <>
-              <Index/>
-            </>
-          }/>
+      <Routes>
+        <Route path='/' element={
+          <>
+            <Index />
+          </>
+        } />
 
-          <Route path='/registro' element={
-            <>
-              <PageRegistro/>
-            </>
-          }/>
+        <Route path='/registro' element={
+          <>
+            <PageRegistro />
+          </>
+        } />
 
-          <Route path='/login' element={
-            <>
-              <PageLogin/>
-            </>
-          }/>
+        <Route path='/login' element={
+          <>
+            <PageLogin />
+          </>
+        } />
 
-          <Route path='/residente' element={
-            <>
-              <PageResidente/>
-            </>
-          }/>
+        <Route path='/residente' element={
+          <>
+            <PageResidente />
+          </>
+        } />
 
-        </Routes>
-
-      </div>
+      </Routes>
     </>
+
 
   )
 }

@@ -12,7 +12,7 @@ exports.createUser = async (req, res) => {
 
         // Validar que todos los campos requeridos estén presentes
         if (!nombre || !email || !contraseña || !telefono || !propiedad_id) {
-            res.status(400).json({ success: false, message: "Faltan campos requeridos"});
+            res.status(400).json({ success: false, message: "Faltan campos requeridos" });
             return;
         }
 
@@ -20,7 +20,7 @@ exports.createUser = async (req, res) => {
         const existingUser = await Usuario.findOne({ where: { email } })
 
         if (existingUser) {
-            res.status(400).json({ success: false, message: "Email ya registrado"});
+            res.status(400).json({ success: false, message: "Email ya registrado" });
             return;
         }
 
@@ -50,7 +50,7 @@ exports.createUser = async (req, res) => {
         // Si hay error en uno de los registros revierte ambos registro
         await t.rollback(); // si ocurre un error en una de las 2 operaciones revierte la otra que estaba bien
         console.error("Error al registrar residente:", error);
-        res.status(500).json({ success: false, message: "Error al registrar residente", error});
+        res.status(500).json({ success: false, message: "Error al registrar residente", error });
 
     }
 };
@@ -140,23 +140,28 @@ exports.deleteUser = async (req, res) => {
 };
 
 exports.login = async (req, res) => {
-    const { email, contraseña } = req.body;
+
     try {
+        const { email, contraseña } = req.body;
+        if (!email || !contraseña) {
+            return res.status(400).json({ message: 'Faltan campos requeridos' });
+        }
+
         const user = await Usuario.findOne({ where: { email } });
         if (!user) {
-            return res.status(401).json({ message: 'Credenciales inválidas'});
+            return res.status(401).json({ message: 'Credenciales inválidas' });
         }
         const match = await bcrypt.compare(contraseña, user.contraseña);
         if (!match) {
-            return res.status(401).json({ message: 'Credenciales inválidas'});
+            return res.status(401).json({ message: 'Credenciales inválidas' });
         }
 
-        const token = jwt.sign({ id: user.id, nombre:user.nombre, rol: user.rol },
+        const token = jwt.sign({ id: user.id, nombre: user.nombre, rol: user.rol },
             process.env.JWT_SECRET,
             { expiresIn: process.env.JWT_EXPIRE || '2h' }
         );
 
-        res.json({
+        res.status(200).json({
             token,
             user: { id: user.id, nombre: user.nombre, email: user.email, rol: user.rol }
         });

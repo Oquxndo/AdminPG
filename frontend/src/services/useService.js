@@ -73,8 +73,8 @@ const useService = {
     },
 
     // 🔑 Login (no necesita token)
-    login: async (email, password) => {
-        const response = await apiClient.post("/login", { email, password });
+    login: async (email, contraseña) => {
+        const response = await apiClient.post('/login', { email, contraseña });
         // Guarda el token en localStorage para usarlo en futuras peticiones
         localStorage.setItem("token", response.data.token);
         return response.data;
