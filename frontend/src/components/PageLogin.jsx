@@ -24,50 +24,6 @@ export default function PageLogin() {
         }
     }
 
-    // const campos = [
-    //     { nombre: "correo", label: "Correo", tipo: "email", placeholder: "Tu correo", requerido: true },
-    //     { nombre: "password", label: "Contraseña", tipo: "password", placeholder: "Tu contraseña", requerido: true }
-    // ];
-
-    // const { email, setEmail } = useState('');
-    // const [contraseña, setContraseña] = useState('');
-
-    // const handleSubmit = async (e) => {
-    //     e.preventDefault();
-
-    //     try {
-    //         const res = await axios.post('http://localhost:3000/api/login', { email, contraseña });
-    //         localStorage.setItem('token', res.data.token);
-    //         localStorage.setItem('Usuario', JSON.stringify(res.data.usuario));
-
-    //         onLogin(res.data.usuario);
-
-    //     } catch (error) {
-    //         if (error === 'Usuario no encontrado') {
-    //             Swal.fire({
-    //                 icon: 'error',
-    //                 title: 'Error de login',
-    //                 text: 'Usuario no encontrado',
-    //                 timer: 3000,
-    //                 timerProgressBar: true,
-    //             });
-    //         }
-
-    //         if (error === 'Faltan campos requeridos') {
-    //             Swal.fire({
-    //                 icon: 'error',
-    //                 title: 'Error de login',
-    //                 text: 'Faltan campos requeridos',
-    //                 timer: 3000,
-    //                 timerProgressBar: true,
-    //             });
-    //         }
-
-    //         console.error(err.response?.data?.msg || "Error en login");
-    //     }
-
-    // }
-
     return (
         <>
             <SectionHeader>

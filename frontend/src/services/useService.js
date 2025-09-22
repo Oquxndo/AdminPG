@@ -20,15 +20,15 @@ apiClient.interceptors.request.use((config) => {
 });
 
 const useService = {
-    getUsers: async () => {
-        try {
-            const response = await apiClient.get('/usuarios');
-            return response.data
-        } catch (error) {
-            console.error("Error fetching users: ", error);
-            throw error.response?.data?.message || error.message || "Error desconocido al obtener usuarios";
-        }
-    },
+    // getUsers: async () => {
+    //     try {
+    //         const response = await apiClient.get('/usuarios');
+    //         return response.data
+    //     } catch (error) {
+    //         console.error("Error fetching users: ", error);
+    //         throw error.response?.data?.message || error.message || "Error desconocido al obtener usuarios";
+    //     }
+    // },
 
     getUserById: async (id) => {
         try {
@@ -79,6 +79,12 @@ const useService = {
         localStorage.setItem("token", response.data.token);
         return response.data;
     },
+
+    // Cerrar sesión
+    logout: () => {
+        localStorage.removeItem("token");
+    },
+
 
     // 👤 Obtener información del usuario logueado (usa el token)
     getMe: async () => {

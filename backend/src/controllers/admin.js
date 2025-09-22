@@ -33,16 +33,38 @@ exports.deleteUser = async (req, res) => {
     }
 };
 
-// exports.updateAdmin = async (req, res) => {
-//     try {
-//         const {id} = req.params;
-//         const {nombre,email,contraseña,rol,cargo,telefono,direccion_oficina} = req.body;
-//         const admin = await Administrador.findByPk(id);
-//         if(!admin){
-//             res.status(404).json({success: false, message: 'Administrador no encontrado', error})
-//             return;
-//         } 
-//         actualizar campos del usuario
-        
-//     }
-// }
+exports.updateAdmin = async (req, res) => {
+    try {
+        const {id} = req.params;
+        const {nombre,email,contraseña,cargo,telefono,direccion_oficina} = req.body;
+        const user = await Usuario.findByPk(id);
+        if(!user){
+            res.status(404).json({success: false, message: 'Administrador no encontrado'})
+            return;
+        } 
+        // actualizar campos del usuario
+        user.nombre = nombre || user.nombre;
+        user.email = email || user.email;
+        if(contraseña){
+            user.contraseña = await bcrypt.hash(contraseña, 10);
+        }
+        await user.save();
+        // actualizar campos del admin asociado
+        const admin = await Administrador.findOne({where: {usuario_id: id}});
+        if(admin){
+            admin.cargo = cargo || admin.cargo;
+            admin.telefono = telefono || admin.telefono;
+            admin.direccion_oficina = direccion_oficina || admin.direccion_oficina;
+            await admin.save();
+        }
+        res.status(200).json({success: true, message: 'Administrador actualizado exitosamente', data: {user, admin}});
+
+    } catch(error){
+
+
+
+        console.error("Error al actualizar administrador:", error);
+        res.status(500).json({success: false, message: "Error al actualizar administrador", error});
+    }
+}
+

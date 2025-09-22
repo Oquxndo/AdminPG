@@ -13,13 +13,13 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 app.use(cors());
 app.use(express.json());
-// logger simple - ponlo arriba de app.use('/api', userRoutes);
-app.use((req, res, next) => {
-    console.log(`${new Date().toISOString()} -> ${req.method} ${req.originalUrl}`);
-    next();
-});
+// // logger simple - ponlo arriba de app.use('/api', userRoutes);
+// app.use((req, res, next) => {
+//     console.log(`${new Date().toISOString()} -> ${req.method} ${req.originalUrl}`);
+//     next();
+// });
 app.use('/api', userRoutes); // rutas de autenticacion y usuarios
-app.use('/admin', adminRoutes); // rutas de administracion
+app.use('/api/admin', adminRoutes); // rutas de administracion
 connectDB();
 
 // sincronizar modelos con la base de datos

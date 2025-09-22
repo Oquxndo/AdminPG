@@ -5,14 +5,24 @@ import BotonSecundary from "./BotonSecundary";
 import ImgFondo from "./ImgFondo";
 import imagen from "../../public/img/imagen.png";
 import Footer from "./SectionFooter";
+import { useNavigate } from "react-router-dom";
+import useService from "../services/useService";
 
 export default function PageResidente({ children }) {
+    const navigate = useNavigate();
+
+    manejarLogout = () => {
+        useService.logout();
+        navigate('/')
+    }
+
+
     return (
         <>
             {/* HEADER */}
             <SectionHeader>
                 <Logo />
-                <BotonSecundary textoBtn="Cerrar sesión" onClick={() => window.location.href = "/login"} />
+                <BotonSecundary textoBtn="Cerrar sesión" onClick={manejarLogout} />
             </SectionHeader>
 
             {/* CONTENIDO PRINCIPAL */}

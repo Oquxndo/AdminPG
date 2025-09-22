@@ -17,8 +17,8 @@ app.get("/api/admin", authMiddleware, (req, res) => {
 });
 
 // 📌 Rutas protegidas para administradores
-router.get('/usuarios', authMiddleware, roleMiddleware(['admin']), adminController.getUsers);
+router.get('/usuarios', authMiddleware, roleMiddleware(['admin']), userController.getAllUsers);
 router.delete('/usuarios/:id', authMiddleware, roleMiddleware(['admin']), userController.deleteUser);
-// router.put('/administradores/:id', authMiddleware, roleMiddleware(['admin']), adminController.updateAdmin);
+router.put('/admin/:id', authMiddleware, roleMiddleware(['admin']), adminController.updateAdmin);
 
 module.exports = router;
