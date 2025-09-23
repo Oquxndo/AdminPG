@@ -4,6 +4,10 @@ import { Routes, Route } from 'react-router-dom';
 import Index from './components/Index';
 import PageResidente from './components/PageResidente';
 import PageLogin from './components/PageLogin';
+import PageAdmin from './components/PageAdmin';
+import PageActualizarInfo from './components/PageActualizarInfo';
+import PageMora from './components/PageMora';
+
 
 function App() {
 
@@ -28,6 +32,24 @@ function App() {
           </>
         } />
 
+        <Route path='/admin' element={
+          <>
+            <PageAdmin />
+          </>
+        } />
+
+        <Route path='/actualizar' element={
+          <>
+            <PageActualizarInfo />
+          </>
+        } />
+
+        <Route path='/mora' element={
+          <>
+            <PageMora />
+          </>
+        } />
+
         <Route path='/residente' element={
           <>
             <PageResidente />
@@ -35,6 +57,7 @@ function App() {
         } />
 
       </Routes>
+
     </>
 
 

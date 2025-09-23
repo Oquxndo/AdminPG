@@ -3,7 +3,7 @@ import React, { useState, useEffect } from "react";
 export default function Formulario({ titulo, campos, onClick, textoBoton, onSubmit, onVolver, valoresIniciales = {} }) {
     const [valores, setValores] = useState({});
 
-    useEffect(()=>{
+    useEffect(() => {
         setValores(valoresIniciales);
     }, []);
 
@@ -19,10 +19,10 @@ export default function Formulario({ titulo, campos, onClick, textoBoton, onSubm
         onSubmit(valores);  // aquí mandamos los valores al padre
     }
 
-    
+
 
     return (
-        
+
         <form onSubmit={handleSubmit} className="bg-white p-10 rounded-2xl shadow-xl/30 w-xl max-w-3xl min-h-[500px] mx-auto border border-gray-200 flex flex-col justify-between">
             <h2 className="text-3xl font-bold text-blue-600 text-center cursor-pointer mb-8">{titulo}</h2>
             <div className="space-y-6">

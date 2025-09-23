@@ -26,7 +26,7 @@ function PageRegistro() {
             <ImgFondo>
                 <img src={imagen} alt="Imagen de fondo" className="w-full h-auto object-cover brightness-75" />
                 <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
-                    <FormRegistro onSave={()=>console.log('Registro exxitoso')} />
+                    <FormRegistro onSave={()=>console.log('Registro exitoso')} />
                 </div>
             </ImgFondo>
 

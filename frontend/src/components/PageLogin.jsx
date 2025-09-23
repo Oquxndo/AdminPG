@@ -8,6 +8,7 @@ import FormLogin from './FormLogin'
 import { useNavigate } from 'react-router-dom';
 import { useState } from 'react';
 
+
 export default function PageLogin() {
     const [usuario, setUsuario] = useState(null);
     const navigate = useNavigate();
@@ -15,10 +16,10 @@ export default function PageLogin() {
     const handleLogin = (user) => {
         setUsuario(user);
         // verficamos el rol y redirigimos
-        if(user.rol === 'residente'){
+        if (user.rol === 'residente') {
             navigate('/residente');
-        } else if (user.rol === 'admin'){
-            navigate('/admin/home');
+        } else if (user.rol === 'admin') {
+            navigate('/admin');
         } else {
             navigate('/login');
         }
@@ -37,7 +38,9 @@ export default function PageLogin() {
             <ImgFondo>
                 <img src={imagen} alt="Imagen de fondo" className="w-full h-screen object-cover brightness-75" />
                 <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2">
+
                     <FormLogin onLogin={handleLogin} />
+
                 </div>
             </ImgFondo>
 
