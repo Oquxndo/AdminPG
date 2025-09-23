@@ -12,6 +12,7 @@ function PageRegistro() {
     const navigate = useNavigate();
     return (
         <>
+        {/*  */}
             <SectionHeader>
                 <div className="ml-2">
                     <Logo />

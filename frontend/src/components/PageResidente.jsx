@@ -11,7 +11,7 @@ import useService from "../services/useService";
 export default function PageResidente({ children }) {
     const navigate = useNavigate();
 
-    manejarLogout = () => {
+    const manejarLogout = () => {
         useService.logout();
         navigate('/')
     }
