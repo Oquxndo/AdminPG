@@ -6,9 +6,30 @@ import imagen from "../../public/img/imagen.png";
 import Footer from "./SectionFooter";
 import { useNavigate } from "react-router-dom";
 import useService from "../services/useService";
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 
 export default function PageResidente({ residenteData, isFromMora = false }) {
+
+    // Aqui es donde metemos los datos del residente
+    const [Residente, setResidente] = useState(null);
+
+    // Efecto para cargar los datos del residente al montar el componente
+    useEffect(() => {
+
+        // Funcion para traer los datos del residente 
+        const fetchDatosResidente = async () => {
+            try {
+                const data = await useService.getProfile();
+                setResidente(data); // Guardar los datos del residente en el estado
+
+            } catch (error) {
+                console.error("Error fetching resident data:", error);
+            }
+        }
+        fetchDatosResidente();
+    }, []); // Solo se ejecuta una vez al montar el componente
+
+
     // Estado para el modal de registro de pago
     const [showPaymentModal, setShowPaymentModal] = useState(false);
     const [showResidentPaymentModal, setShowResidentPaymentModal] = useState(false);
@@ -317,7 +338,7 @@ export default function PageResidente({ residenteData, isFromMora = false }) {
                                     <div className="flex items-center gap-8">
                                         <div className="flex items-center gap-6">
                                             <span className={`font-semibold text-xl text-gray-800 border-b-4 ${getUnderlineColor(estadoGeneralResidente)}`}>
-                                                {residente.nombre}
+                                                {Residente?.nombre || "Cargando..."}
                                             </span>
                                             <span className="text-gray-600 ml-8">Torre {residente.torre} - Apto {residente.apartamento}</span>
                                         </div>

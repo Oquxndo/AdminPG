@@ -87,9 +87,17 @@ const useService = {
 
 
     // 👤 Obtener información del usuario logueado (usa el token)
-    getMe: async () => {
-        const response = await apiClient.get("/me");
-        return response.data;
-    },
+    getProfile: async () => {
+        try {
+            const token = localStorage.getItem('token');
+            const response = await apiClient.get('/me', {
+                headers: { Authorization: `Bearer ${token}` }
+            });
+            return response.data;
+        } catch (error) {
+            console.error("Error obteniendo perfil:", error);
+            throw error.response?.data?.message || "Error desconocido al obtener perfil";
+        }
+    }
 }
 export default useService;
