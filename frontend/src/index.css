@@ -1,6 +1,10 @@
+<<<<<<< HEAD
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 @import "tailwindcss";
 
+=======
+@import "tailwindcss";
+>>>>>>> c513ea1ebe9bc0d2bfc4ba75322267559299fb1b
 
